@@ -41,6 +41,11 @@ function cfg = runConfig(preset, varargin)
 %                       (Mount.MinTripodSpacing), and every camera level
 %                       or tilted up, never down (Mount.MinElevation = 0;
 %                       the OpenMV ball-head mount).
+%     'openmv_cab_2m_fp_any', 'openmv_floor_2m_fp_any' (also cab_4m)
+%                       As *_fp with any tilt (Mount.MinElevation = -90):
+%                       a printed adaptor screws the camera to the ball
+%                       head from below, so with or without it the camera
+%                       covers the whole tilt range (2026-11-30).
 %     'openmv_4m'       OpenMV on tripods in the full 8 x 8 x 4 m lab volume,
 %                       6-10 cameras (first sweep, 2026-11-16). 'openmv_lab'
 %                       is its old name and still maps to it.
@@ -168,7 +173,8 @@ function cfg = runConfig(preset, varargin)
             end
 
         case {'openmv_cab_2m', 'openmv_cab_4m', 'openmv_floor_2m', ...
-              'openmv_cab_2m_fp', 'openmv_cab_4m_fp', 'openmv_floor_2m_fp'}
+              'openmv_cab_2m_fp', 'openmv_cab_4m_fp', 'openmv_floor_2m_fp', ...
+              'openmv_cab_2m_fp_any', 'openmv_cab_4m_fp_any', 'openmv_floor_2m_fp_any'}
             % *_fp: same, with the tripod footprint (legs 0.3 m from the
             % centre, kept clear of walls and cabinet edges; tripods at
             % least 0.6 m apart). Added 2026-11-24 after the cab_2m rigs
@@ -176,11 +182,18 @@ function cfg = runConfig(preset, varargin)
             % They also keep every camera level or tilted up: the OpenMV
             % screws into the ball head through its back, so the 90-degree
             % slot stops it at level and it cannot look down.
-            base = regexprep(lower(preset), '_fp$', '');
+            % *_fp_any: footprint and spacing as *_fp, any tilt. A printed
+            % adaptor mounts the camera on the ball head from below, so it
+            % can look down too (2026-11-30).
+            base = regexprep(lower(preset), '_fp(_any)?$', '');
             if ~strcmp(base, lower(preset))
                 cfg.Mount.TripodFootRadius = 0.3;
                 cfg.Mount.MinTripodSpacing = 0.6;
-                cfg.Mount.MinElevation     = 0;
+                if endsWith(lower(preset), '_any')
+                    cfg.Mount.MinElevation = -90;
+                else
+                    cfg.Mount.MinElevation = 0;
+                end
             end
             cfg.Hardware       = 'openmv_rt1062';
             cfg.CameraRange    = 6:12;
@@ -217,7 +230,7 @@ function cfg = runConfig(preset, varargin)
 
         otherwise
             error('runConfig:UnknownPreset', ...
-                'Unknown preset "%s". Use ''optitrack_lab'', ''openmv_2m'', ''optitrack_tripod'', ''openmv_cab_2m'', ''openmv_cab_4m'', ''openmv_floor_2m'' (each also with _fp), ''openmv_4m'' or ''lowcost_tripod''.', preset);
+                'Unknown preset "%s". Use ''optitrack_lab'', ''openmv_2m'', ''optitrack_tripod'', ''openmv_cab_2m'', ''openmv_cab_4m'', ''openmv_floor_2m'' (each also with _fp or _fp_any), ''openmv_4m'' or ''lowcost_tripod''.', preset);
     end
 
     %% Name-value overrides

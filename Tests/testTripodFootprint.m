@@ -28,6 +28,14 @@ function testFootprintPresets(tc)
     verifyEqual(tc, c.Volume, runConfig('openmv_cab_2m').Volume);
     verifyEqual(tc, runConfig('openmv_cab_4m_fp').Volume(3, :), [0.2 4.0]);
     verifyEqual(tc, runConfig('openmv_floor_2m_fp').Mount.Model, 'tripod');
+    % *_fp_any: same footprint and mounts, any tilt (adaptor), own folder
+    a = runConfig('openmv_cab_2m_fp_any');
+    verifyEqual(tc, a.Preset, 'openmv_cab_2m_fp_any');
+    verifyEqual(tc, [a.Mount.TripodFootRadius a.Mount.MinTripodSpacing a.Mount.MinElevation], [0.3 0.6 -90]);
+    verifyEqual(tc, buildRunSpecs(a, 6, 3, 1, 1, 1.0, 'UseNormTable', false).MinElevation, -90);
+    verifyEqual(tc, mountRegions(a), mountRegions(c));
+    verifyEqual(tc, mountRegions(runConfig('openmv_floor_2m_fp_any')), mountRegions(runConfig('openmv_floor_2m_fp')));
+    verifyEqual(tc, runConfig('openmv_cab_4m_fp_any').Volume(3, :), [0.2 4.0]);
     reg = mountRegions(c);
     get = @(n) reg(strcmp({reg.Name}, n));
     cab = get('Cabinet +x');

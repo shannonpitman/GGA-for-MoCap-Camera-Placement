@@ -19,6 +19,7 @@ All target grids are the UAV uniform grid at 1 m x-y spacing unless stated.
 | `6Cams/`, `7Cams/` | `optitrack_lab` | OptiTrack (narrow/wide lens) | walls, ceiling and tripods (0.3-2.5 m) | full lab, 8 x 8 x 4 m; UAV and UGV targets, uniform and centre-weighted grids | 6, 7 | Main GA results for the thesis (GA vs the manually posed rig). Norm table `normTable.mat`. |
 | `optitrack_tripod/` | `optitrack_tripod` | OptiTrack | as `openmv_2m` | as `openmv_2m` | 6, 7 | Like-for-like OptiTrack reference for `openmv_2m` (now in `Unconstrained/`). Not comparable with the full-room lab runs. |
 | `openmv_cab_2m_fp/`, `openmv_floor_2m_fp/`, `openmv_cab_4m_fp/` | `*_fp` | OpenMV RT1062 | as `Unconstrained/openmv_cab_2m`, `openmv_floor_2m` and the (never run) `openmv_cab_4m`, plus the tripod footprint: legs 0.3 m from the centre kept clear of walls, cabinet fronts and cabinet-top edges (cabinet tripods x 4.3-4.45 m, y -2.45 to 2.45 m); any two tripods at least 0.6 m apart; every camera level or tilted up, never down (`Mount.MinElevation = 0`) | flight space, 0.2-2 m (126 points); `cab_4m_fp` 0.2-4 m (5 layers, 210 points) | 6-12 | Buildable rigs, the current OpenMV batch (started 2026-11-24). The OpenMV screws into the ball head through its back, so the head's 90-degree slot stops it at level: it can look level or up only. The earlier OpenMV sweeps allowed any tilt (the cab_2m cabinet cameras look 25-30 degrees down), put two tripods 0.22 m apart and put tripods on the cabinets' back edge; repairing those rigs afterwards (`legaliseRig`) roughly doubles their occlusion even before the tilt limit, so these sweeps re-optimise with all three constraints. |
+| `openmv_cab_2m_fp_any/`, `openmv_floor_2m_fp_any/` | `*_fp_any` | OpenMV RT1062 | as `*_fp` (same footprint, spacing and mounts) with any tilt (`Mount.MinElevation = -90`) | flight space, 0.2-2 m (126 points) | 6-12 | Adaptor batch (2026-11-30). A printed adaptor mounts the camera on the ball head from below, so it can look down; without it, it can look straight up, so the full tilt range is buildable. Queued after the level-or-up `*_fp` results showed the tilt limit roughly doubles occlusion (12 cams full coverage: cab 34 deg vs 13 deg any tilt; floor 37 vs 21). |
 
 ## Superseded OpenMV sweeps: `Unconstrained/`
 
@@ -52,6 +53,7 @@ Comparisons that isolate one change:
 - cabinets vs floor: `openmv_cab_2m_fp` vs `openmv_floor_2m_fp`
 - 2 m vs 4 m volume (cabinet mounting): `openmv_cab_2m_fp` vs `openmv_cab_4m_fp`
 - cost of the buildable mount (tilt, footprint, spacing): `openmv_cab_2m_fp` vs `Unconstrained/openmv_cab_2m`, `openmv_floor_2m_fp` vs `Unconstrained/openmv_floor_2m`
+- cost of the tilt limit alone (adaptor): `openmv_cab_2m_fp` vs `openmv_cab_2m_fp_any`, `openmv_floor_2m_fp` vs `openmv_floor_2m_fp_any`
 - OpenMV vs OptiTrack (both any tilt): `Unconstrained/openmv_2m` vs `optitrack_tripod`
 - tripod range 0.75-1.75 vs 0.5-2.0 m (any tilt): `Unconstrained/openmv_2m` vs `Unconstrained/openmv_floor_2m`
 
