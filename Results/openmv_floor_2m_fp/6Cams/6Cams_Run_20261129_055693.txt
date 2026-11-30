@@ -1,0 +1,58 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 29-Nov-2026 05:56:09
+Number of Cameras: 6
+Best Cost (Cost Function 2): 110.646993
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 2.69 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: true
+Population Size: 360
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 126
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [-3.514, -4.200, 0.637]
+  Rotation vector (rad): [-1.229, 0.761, -0.612]
+  XYZ Euler (deg):       [-75.6, 52.2, -1.0]
+
+Camera 2:
+  Position (m):        [-3.700, 1.806, 0.655]
+  Rotation vector (rad): [1.251, 0.700, 0.261]
+  XYZ Euler (deg):       [79.6, 37.9, -13.7]
+
+Camera 3:
+  Position (m):        [3.335, 4.200, 0.537]
+  Rotation vector (rad): [1.251, -0.714, -0.167]
+  XYZ Euler (deg):       [80.7, -35.2, 18.5]
+
+Camera 4:
+  Position (m):        [-3.549, -1.976, 0.625]
+  Rotation vector (rad): [-1.318, 0.616, -0.348]
+  XYZ Euler (deg):       [-81.0, 36.9, 7.5]
+
+Camera 5:
+  Position (m):        [3.319, -4.200, 0.517]
+  Rotation vector (rad): [-1.264, -0.688, 0.211]
+  XYZ Euler (deg):       [-80.5, -35.5, -15.7]
+
+Camera 6:
+  Position (m):        [-3.543, 4.186, 0.693]
+  Rotation vector (rad): [1.312, 0.622, 0.745]
+  XYZ Euler (deg):       [75.5, 50.3, 11.8]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 126
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  5 (4.0%)
+Points with 2+ cameras: 121 (96.0%)
+Average coverage: 3.99 cameras per point
+Max coverage: 6 | Min: 1 | Median: 4.00

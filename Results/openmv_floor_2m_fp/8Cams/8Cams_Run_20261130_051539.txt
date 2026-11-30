@@ -1,0 +1,68 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 30-Nov-2026 05:15:27
+Number of Cameras: 8
+Best Cost (Cost Function 3): 0.045911
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 6.33 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: true
+Population Size: 480
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 126
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [-3.700, 0.973, 0.500]
+  Rotation vector (rad): [-0.307, 1.426, 0.248]
+  XYZ Euler (deg):       [-71.8, 68.1, 69.6]
+
+Camera 2:
+  Position (m):        [2.500, 2.292, 1.163]
+  Rotation vector (rad): [1.540, -0.375, -0.398]
+  XYZ Euler (deg):       [90.0, -28.2, -0.8]
+
+Camera 3:
+  Position (m):        [-2.611, 4.200, 0.500]
+  Rotation vector (rad): [1.328, 0.491, 0.164]
+  XYZ Euler (deg):       [80.0, 25.6, -10.2]
+
+Camera 4:
+  Position (m):        [3.700, 3.050, 0.500]
+  Rotation vector (rad): [0.347, -1.354, 0.261]
+  XYZ Euler (deg):       [65.6, -64.6, 62.3]
+
+Camera 5:
+  Position (m):        [-2.586, -4.200, 0.631]
+  Rotation vector (rad): [-1.341, 0.479, -0.291]
+  XYZ Euler (deg):       [-79.9, 29.4, 4.6]
+
+Camera 6:
+  Position (m):        [3.617, -3.038, 0.500]
+  Rotation vector (rad): [-0.331, -1.356, -0.269]
+  XYZ Euler (deg):       [-64.9, -64.9, -62.6]
+
+Camera 7:
+  Position (m):        [2.822, -2.202, 0.569]
+  Rotation vector (rad): [-1.352, -0.430, 0.365]
+  XYZ Euler (deg):       [-79.3, -29.9, 0.4]
+
+Camera 8:
+  Position (m):        [-3.466, -0.695, 0.500]
+  Rotation vector (rad): [0.614, 1.217, 0.188]
+  XYZ Euler (deg):       [58.5, 66.5, -27.5]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 126
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  0 (0.0%)
+Points with 2+ cameras: 126 (100.0%)
+Average coverage: 4.48 cameras per point
+Max coverage: 6 | Min: 2 | Median: 4.00

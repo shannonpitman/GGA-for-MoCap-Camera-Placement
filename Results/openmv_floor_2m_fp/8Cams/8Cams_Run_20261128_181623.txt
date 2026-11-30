@@ -1,0 +1,68 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 28-Nov-2026 18:16:05
+Number of Cameras: 8
+Best Cost (Cost Function 2): 86.791837
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 4.40 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: false
+Population Size: 480
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 126
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [3.700, -2.137, 0.500]
+  Rotation vector (rad): [-0.017, -1.306, 0.139]
+  XYZ Euler (deg):       [14.1, -74.3, 20.0]
+
+Camera 2:
+  Position (m):        [-2.427, -4.200, 1.047]
+  Rotation vector (rad): [-1.527, 0.383, -0.277]
+  XYZ Euler (deg):       [-89.8, 24.2, 3.9]
+
+Camera 3:
+  Position (m):        [-3.700, -1.186, 0.500]
+  Rotation vector (rad): [0.273, 1.390, -0.145]
+  XYZ Euler (deg):       [60.5, 71.7, -55.7]
+
+Camera 4:
+  Position (m):        [3.187, 4.200, 0.500]
+  Rotation vector (rad): [1.287, -0.576, -0.219]
+  XYZ Euler (deg):       [79.0, -31.2, 10.8]
+
+Camera 5:
+  Position (m):        [3.142, -4.072, 0.500]
+  Rotation vector (rad): [-1.272, -0.631, 0.248]
+  XYZ Euler (deg):       [-79.2, -34.5, -11.6]
+
+Camera 6:
+  Position (m):        [-2.487, 4.200, 0.500]
+  Rotation vector (rad): [1.344, 0.401, 0.303]
+  XYZ Euler (deg):       [78.8, 26.6, -1.1]
+
+Camera 7:
+  Position (m):        [-3.700, 1.491, 0.650]
+  Rotation vector (rad): [-0.156, 1.396, 0.075]
+  XYZ Euler (deg):       [-42.9, 76.9, 39.8]
+
+Camera 8:
+  Position (m):        [3.700, 1.992, 1.473]
+  Rotation vector (rad): [-0.322, -1.535, -0.012]
+  XYZ Euler (deg):       [-89.4, -77.7, -78.1]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 126
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  0 (0.0%)
+Points with 2+ cameras: 126 (100.0%)
+Average coverage: 4.37 cameras per point
+Max coverage: 6 | Min: 2 | Median: 4.00

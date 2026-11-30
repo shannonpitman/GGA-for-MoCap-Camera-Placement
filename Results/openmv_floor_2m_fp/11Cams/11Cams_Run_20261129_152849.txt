@@ -1,0 +1,83 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 29-Nov-2026 15:28:05
+Number of Cameras: 11
+Best Cost (Cost Function 3): 0.709749
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 14.00 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: false
+Population Size: 660
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 126
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [-2.439, -3.876, 1.202]
+  Rotation vector (rad): [-1.483, 0.490, -0.111]
+  XYZ Euler (deg):       [-89.4, 22.3, 14.1]
+
+Camera 2:
+  Position (m):        [3.512, 3.972, 0.990]
+  Rotation vector (rad): [1.352, -0.785, -0.053]
+  XYZ Euler (deg):       [89.5, -32.1, 27.9]
+
+Camera 3:
+  Position (m):        [-3.445, 4.200, 0.750]
+  Rotation vector (rad): [1.296, 0.840, 0.235]
+  XYZ Euler (deg):       [87.6, 41.4, -22.9]
+
+Camera 4:
+  Position (m):        [-3.700, -0.878, 1.463]
+  Rotation vector (rad): [0.360, 1.519, -0.294]
+  XYZ Euler (deg):       [87.6, 66.0, -85.2]
+
+Camera 5:
+  Position (m):        [-1.456, 4.200, 0.800]
+  Rotation vector (rad): [1.541, 0.307, 0.046]
+  XYZ Euler (deg):       [90.0, 13.0, -9.6]
+
+Camera 6:
+  Position (m):        [3.547, 2.293, 0.500]
+  Rotation vector (rad): [0.033, -1.426, -0.140]
+  XYZ Euler (deg):       [-22.7, -80.9, -29.2]
+
+Camera 7:
+  Position (m):        [2.792, -2.396, 0.983]
+  Rotation vector (rad): [-1.406, -0.701, 0.069]
+  XYZ Euler (deg):       [-90.0, -29.0, -23.9]
+
+Camera 8:
+  Position (m):        [1.638, 4.200, 1.572]
+  Rotation vector (rad): [1.502, -0.460, -0.037]
+  XYZ Euler (deg):       [90.0, -18.3, 15.7]
+
+Camera 9:
+  Position (m):        [3.251, -3.113, 0.614]
+  Rotation vector (rad): [-0.275, -1.355, -0.221]
+  XYZ Euler (deg):       [-59.2, -68.1, -57.2]
+
+Camera 10:
+  Position (m):        [-3.635, 0.880, 1.427]
+  Rotation vector (rad): [-0.323, 1.503, 0.313]
+  XYZ Euler (deg):       [-84.0, 66.5, 83.6]
+
+Camera 11:
+  Position (m):        [-0.033, -4.200, 0.500]
+  Rotation vector (rad): [-1.362, 0.602, -0.434]
+  XYZ Euler (deg):       [-82.9, 39.0, 4.0]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 126
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  0 (0.0%)
+Points with 2+ cameras: 126 (100.0%)
+Average coverage: 5.90 cameras per point
+Max coverage: 9 | Min: 2 | Median: 6.00

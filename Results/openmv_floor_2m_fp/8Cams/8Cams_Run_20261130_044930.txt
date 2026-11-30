@@ -1,0 +1,68 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 30-Nov-2026 04:49:30
+Number of Cameras: 8
+Best Cost (Cost Function 3): 0.077592
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 6.33 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: true
+Population Size: 480
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 126
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [-3.594, 0.974, 0.500]
+  Rotation vector (rad): [-0.322, 1.364, 0.285]
+  XYZ Euler (deg):       [-65.7, 64.9, 64.3]
+
+Camera 2:
+  Position (m):        [2.504, 1.802, 0.948]
+  Rotation vector (rad): [1.511, -0.394, -0.361]
+  XYZ Euler (deg):       [88.7, -27.7, 0.9]
+
+Camera 3:
+  Position (m):        [-2.660, 4.160, 0.500]
+  Rotation vector (rad): [1.324, 0.536, 0.246]
+  XYZ Euler (deg):       [80.2, 30.2, -8.5]
+
+Camera 4:
+  Position (m):        [3.690, 2.964, 0.500]
+  Rotation vector (rad): [0.294, -1.424, 0.259]
+  XYZ Euler (deg):       [70.9, -68.2, 69.6]
+
+Camera 5:
+  Position (m):        [-3.120, -4.108, 0.500]
+  Rotation vector (rad): [-1.290, 0.638, -0.197]
+  XYZ Euler (deg):       [-80.8, 32.9, 14.4]
+
+Camera 6:
+  Position (m):        [3.700, -2.974, 0.500]
+  Rotation vector (rad): [-0.245, -1.475, -0.260]
+  XYZ Euler (deg):       [-75.8, -70.8, -76.3]
+
+Camera 7:
+  Position (m):        [3.014, -2.224, 0.548]
+  Rotation vector (rad): [-1.309, -0.611, 0.182]
+  XYZ Euler (deg):       [-81.3, -31.1, -14.2]
+
+Camera 8:
+  Position (m):        [-3.357, -0.722, 0.500]
+  Rotation vector (rad): [0.648, 1.207, 0.123]
+  XYZ Euler (deg):       [63.3, 63.5, -33.3]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 126
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  0 (0.0%)
+Points with 2+ cameras: 126 (100.0%)
+Average coverage: 4.33 cameras per point
+Max coverage: 6 | Min: 2 | Median: 5.00
