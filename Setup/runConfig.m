@@ -46,6 +46,10 @@ function cfg = runConfig(preset, varargin)
 %                       a printed adaptor screws the camera to the ball
 %                       head from below, so with or without it the camera
 %                       covers the whole tilt range (2026-11-30).
+%     'openmv_cab_2p5m_fp_any' (also without _fp_any / with _fp)
+%                       As openmv_cab_2m_fp_any for targets 0.2-2.5 m (4
+%                       layers, 168 points): the highest the wand can be
+%                       swept from the user's platform (2026-12-07).
 %     'openmv_4m'       OpenMV on tripods in the full 8 x 8 x 4 m lab volume,
 %                       6-10 cameras (first sweep, 2026-11-16). 'openmv_lab'
 %                       is its old name and still maps to it.
@@ -174,7 +178,8 @@ function cfg = runConfig(preset, varargin)
 
         case {'openmv_cab_2m', 'openmv_cab_4m', 'openmv_floor_2m', ...
               'openmv_cab_2m_fp', 'openmv_cab_4m_fp', 'openmv_floor_2m_fp', ...
-              'openmv_cab_2m_fp_any', 'openmv_cab_4m_fp_any', 'openmv_floor_2m_fp_any'}
+              'openmv_cab_2m_fp_any', 'openmv_cab_4m_fp_any', 'openmv_floor_2m_fp_any', ...
+              'openmv_cab_2p5m', 'openmv_cab_2p5m_fp', 'openmv_cab_2p5m_fp_any'}
             % *_fp: same, with the tripod footprint (legs 0.3 m from the
             % centre, kept clear of walls and cabinet edges; tripods at
             % least 0.6 m apart). Added 2026-11-24 after the cab_2m rigs
@@ -216,6 +221,9 @@ function cfg = runConfig(preset, varargin)
                 if strcmp(base, 'openmv_cab_4m')
                     cfg.Volume(3, :) = [0.2 4.0];
                     cfg.ZSpacing     = 0.95;        % 0.2, 1.15, 2.1, 3.05, 4.0 m
+                elseif strcmp(base, 'openmv_cab_2p5m')
+                    cfg.Volume(3, :) = [0.2 2.5];
+                    cfg.ZSpacing     = 2.3/3;       % 0.2, 0.97, 1.73, 2.5 m
                 end
             end
 
@@ -230,7 +238,7 @@ function cfg = runConfig(preset, varargin)
 
         otherwise
             error('runConfig:UnknownPreset', ...
-                'Unknown preset "%s". Use ''optitrack_lab'', ''openmv_2m'', ''optitrack_tripod'', ''openmv_cab_2m'', ''openmv_cab_4m'', ''openmv_floor_2m'' (each also with _fp or _fp_any), ''openmv_4m'' or ''lowcost_tripod''.', preset);
+                'Unknown preset "%s". Use ''optitrack_lab'', ''openmv_2m'', ''optitrack_tripod'', ''openmv_cab_2m'', ''openmv_cab_4m'', ''openmv_floor_2m'', ''openmv_cab_2p5m'' (each also with _fp or _fp_any), ''openmv_4m'' or ''lowcost_tripod''.', preset);
     end
 
     %% Name-value overrides

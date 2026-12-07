@@ -36,6 +36,14 @@ function testFootprintPresets(tc)
     verifyEqual(tc, mountRegions(a), mountRegions(c));
     verifyEqual(tc, mountRegions(runConfig('openmv_floor_2m_fp_any')), mountRegions(runConfig('openmv_floor_2m_fp')));
     verifyEqual(tc, runConfig('openmv_cab_4m_fp_any').Volume(3, :), [0.2 4.0]);
+    % 2.5 m volume (platform reach), cabinets + adaptor
+    h = runConfig('openmv_cab_2p5m_fp_any');
+    verifyEqual(tc, h.Preset, 'openmv_cab_2p5m_fp_any');
+    verifyEqual(tc, [h.Mount.TripodFootRadius h.Mount.MinTripodSpacing h.Mount.MinElevation], [0.3 0.6 -90]);
+    verifyEqual(tc, mountRegions(h), mountRegions(a));
+    sp = buildRunSpecs(h, 6, 3, 1, 1, 1.0, 'UseNormTable', false);
+    verifyEqual(tc, unique(round(sp.Target(:, 3), 3)).', [0.2 0.967 1.733 2.5], 'AbsTol', 1e-9);
+    verifyEqual(tc, sp.NumPoints, 168);
     reg = mountRegions(c);
     get = @(n) reg(strcmp({reg.Name}, n));
     cab = get('Cabinet +x');
