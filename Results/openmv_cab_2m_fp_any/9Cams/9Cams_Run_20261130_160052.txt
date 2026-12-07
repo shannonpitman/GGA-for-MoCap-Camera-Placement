@@ -1,0 +1,73 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 30-Nov-2026 16:00:05
+Number of Cameras: 9
+Best Cost (Cost Function 1): 0.001999
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 7.64 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: false
+Population Size: 540
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 126
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [4.300, -2.450, 1.408]
+  Rotation vector (rad): [-0.065, -1.670, 0.108]
+  XYZ Euler (deg):       [161.9, -84.0, 168.1]
+
+Camera 2:
+  Position (m):        [-1.573, 3.206, 1.033]
+  Rotation vector (rad): [1.469, 0.184, -0.048]
+  XYZ Euler (deg):       [84.8, 5.4, -8.3]
+
+Camera 3:
+  Position (m):        [-4.389, 1.979, 2.816]
+  Rotation vector (rad): [0.282, 2.087, 0.108]
+  XYZ Euler (deg):       [175.7, 59.3, -162.2]
+
+Camera 4:
+  Position (m):        [-2.500, -2.720, 0.730]
+  Rotation vector (rad): [-1.421, 0.366, -0.332]
+  XYZ Euler (deg):       [-82.8, 25.9, -0.4]
+
+Camera 5:
+  Position (m):        [2.961, 4.026, 1.853]
+  Rotation vector (rad): [1.523, -1.013, -0.064]
+  XYZ Euler (deg):       [108.1, -34.9, 41.6]
+
+Camera 6:
+  Position (m):        [-4.300, -1.138, 2.900]
+  Rotation vector (rad): [0.881, 2.067, 0.105]
+  XYZ Euler (deg):       [159.4, 48.2, -124.5]
+
+Camera 7:
+  Position (m):        [2.500, -2.161, 2.000]
+  Rotation vector (rad): [-1.913, -0.451, 0.303]
+  XYZ Euler (deg):       [-114.2, -24.4, -10.6]
+
+Camera 8:
+  Position (m):        [4.312, 0.164, 2.863]
+  Rotation vector (rad): [0.989, -1.882, 0.001]
+  XYZ Euler (deg):       [143.1, -48.8, 107.4]
+
+Camera 9:
+  Position (m):        [4.300, 1.221, 2.670]
+  Rotation vector (rad): [0.117, -2.137, -0.315]
+  XYZ Euler (deg):       [-161.1, -56.3, -176.1]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 126
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  0 (0.0%)
+Points with 2+ cameras: 126 (100.0%)
+Average coverage: 4.49 cameras per point
+Max coverage: 7 | Min: 3 | Median: 4.50

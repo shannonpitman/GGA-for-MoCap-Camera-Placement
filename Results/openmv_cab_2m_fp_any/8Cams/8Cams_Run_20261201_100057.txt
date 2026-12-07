@@ -1,0 +1,68 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 01-Dec-2026 10:00:32
+Number of Cameras: 8
+Best Cost (Cost Function 3): 0.601405
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 6.58 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: false
+Population Size: 480
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 126
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [-2.620, 4.200, 0.500]
+  Rotation vector (rad): [1.303, 0.479, 0.302]
+  XYZ Euler (deg):       [77.5, 29.9, -3.5]
+
+Camera 2:
+  Position (m):        [3.676, 0.984, 0.500]
+  Rotation vector (rad): [-0.279, -1.517, -0.289]
+  XYZ Euler (deg):       [-84.4, -69.1, -84.8]
+
+Camera 3:
+  Position (m):        [3.103, -4.200, 0.799]
+  Rotation vector (rad): [-1.293, -0.883, -0.106]
+  XYZ Euler (deg):       [-89.6, -30.4, -38.0]
+
+Camera 4:
+  Position (m):        [2.505, 4.200, 0.500]
+  Rotation vector (rad): [1.325, -0.328, -0.380]
+  XYZ Euler (deg):       [76.2, -26.2, -5.2]
+
+Camera 5:
+  Position (m):        [-2.570, -4.093, 1.999]
+  Rotation vector (rad): [-1.910, 0.444, -0.273]
+  XYZ Euler (deg):       [-113.8, 23.1, 11.0]
+
+Camera 6:
+  Position (m):        [4.435, -1.496, 2.294]
+  Rotation vector (rad): [-0.131, -2.051, 0.179]
+  XYZ Euler (deg):       [171.3, -62.2, -178.0]
+
+Camera 7:
+  Position (m):        [-4.357, 1.786, 2.272]
+  Rotation vector (rad): [0.214, 2.030, 0.172]
+  XYZ Euler (deg):       [-176.4, 63.3, -170.2]
+
+Camera 8:
+  Position (m):        [-4.450, -2.387, 2.759]
+  Rotation vector (rad): [-0.167, 2.163, 0.104]
+  XYZ Euler (deg):       [-166.2, 54.7, 164.0]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 126
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  0 (0.0%)
+Points with 2+ cameras: 126 (100.0%)
+Average coverage: 4.87 cameras per point
+Max coverage: 7 | Min: 2 | Median: 5.00

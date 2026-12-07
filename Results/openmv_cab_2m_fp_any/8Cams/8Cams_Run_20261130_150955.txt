@@ -1,0 +1,68 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 30-Nov-2026 15:09:03
+Number of Cameras: 8
+Best Cost (Cost Function 2): 61.600071
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 4.47 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: false
+Population Size: 480
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 126
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [2.081, -4.200, 2.012]
+  Rotation vector (rad): [-1.899, -0.229, 0.192]
+  XYZ Euler (deg):       [-110.0, -14.2, -3.8]
+
+Camera 2:
+  Position (m):        [-4.376, -1.077, 2.679]
+  Rotation vector (rad): [0.205, 2.022, -0.220]
+  XYZ Euler (deg):       [150.9, 59.8, -151.4]
+
+Camera 3:
+  Position (m):        [-3.379, -4.200, 1.049]
+  Rotation vector (rad): [-1.396, 0.810, -0.128]
+  XYZ Euler (deg):       [-92.9, 34.8, 27.1]
+
+Camera 4:
+  Position (m):        [3.219, 4.200, 0.564]
+  Rotation vector (rad): [1.327, -0.650, -0.190]
+  XYZ Euler (deg):       [83.5, -32.6, 15.9]
+
+Camera 5:
+  Position (m):        [-4.393, 1.137, 2.840]
+  Rotation vector (rad): [-0.699, 2.037, -0.240]
+  XYZ Euler (deg):       [-169.1, 56.5, 136.2]
+
+Camera 6:
+  Position (m):        [-2.876, 4.200, 1.997]
+  Rotation vector (rad): [1.828, 0.564, 0.269]
+  XYZ Euler (deg):       [111.5, 26.8, -15.8]
+
+Camera 7:
+  Position (m):        [4.450, 1.138, 2.900]
+  Rotation vector (rad): [-0.581, -2.100, 0.185]
+  XYZ Euler (deg):       [-171.1, -55.0, -144.4]
+
+Camera 8:
+  Position (m):        [4.450, -2.450, 2.900]
+  Rotation vector (rad): [-0.265, -2.153, -0.060]
+  XYZ Euler (deg):       [-165.7, -54.5, -158.6]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 126
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  0 (0.0%)
+Points with 2+ cameras: 126 (100.0%)
+Average coverage: 4.83 cameras per point
+Max coverage: 7 | Min: 2 | Median: 5.00

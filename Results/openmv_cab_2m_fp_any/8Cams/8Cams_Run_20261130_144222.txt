@@ -1,0 +1,68 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 30-Nov-2026 14:42:21
+Number of Cameras: 8
+Best Cost (Cost Function 1): 0.002056
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 6.45 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: false
+Population Size: 480
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 126
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [-3.132, 4.023, 0.500]
+  Rotation vector (rad): [1.249, 0.742, 0.117]
+  XYZ Euler (deg):       [81.7, 34.5, -21.9]
+
+Camera 2:
+  Position (m):        [1.626, -3.347, 2.068]
+  Rotation vector (rad): [-1.857, -0.346, 0.053]
+  XYZ Euler (deg):       [-108.6, -12.1, -12.4]
+
+Camera 3:
+  Position (m):        [4.300, 2.427, 2.390]
+  Rotation vector (rad): [-0.032, -2.106, 0.167]
+  XYZ Euler (deg):       [168.1, -58.8, 175.0]
+
+Camera 4:
+  Position (m):        [4.300, -2.450, 2.310]
+  Rotation vector (rad): [0.019, -2.086, -0.126]
+  XYZ Euler (deg):       [-170.5, -60.2, -175.5]
+
+Camera 5:
+  Position (m):        [-3.146, -4.149, 0.544]
+  Rotation vector (rad): [-1.253, 0.707, -0.120]
+  XYZ Euler (deg):       [-80.9, 33.3, 20.2]
+
+Camera 6:
+  Position (m):        [2.683, 2.204, 2.000]
+  Rotation vector (rad): [1.799, -0.580, -0.185]
+  XYZ Euler (deg):       [109.9, -24.3, 18.6]
+
+Camera 7:
+  Position (m):        [-4.300, -1.353, 2.900]
+  Rotation vector (rad): [-0.077, 2.147, -0.254]
+  XYZ Euler (deg):       [164.2, 56.1, -175.7]
+
+Camera 8:
+  Position (m):        [-4.300, 1.426, 2.573]
+  Rotation vector (rad): [0.135, 2.081, 0.212]
+  XYZ Euler (deg):       [-168.9, 60.3, -179.1]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 126
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  0 (0.0%)
+Points with 2+ cameras: 126 (100.0%)
+Average coverage: 4.57 cameras per point
+Max coverage: 6 | Min: 3 | Median: 5.00

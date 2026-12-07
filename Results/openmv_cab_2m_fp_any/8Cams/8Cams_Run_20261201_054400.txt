@@ -1,0 +1,68 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 01-Dec-2026 05:44:32
+Number of Cameras: 8
+Best Cost (Cost Function 1): 0.002012
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 6.15 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: true
+Population Size: 480
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 126
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [-3.077, 4.200, 0.500]
+  Rotation vector (rad): [1.266, 0.704, 0.096]
+  XYZ Euler (deg):       [81.6, 32.2, -21.2]
+
+Camera 2:
+  Position (m):        [1.534, -3.270, 2.103]
+  Rotation vector (rad): [-1.880, -0.277, 0.153]
+  XYZ Euler (deg):       [-109.3, -14.0, -6.8]
+
+Camera 3:
+  Position (m):        [4.300, 2.450, 2.482]
+  Rotation vector (rad): [-0.031, -2.089, 0.166]
+  XYZ Euler (deg):       [167.8, -59.8, 174.7]
+
+Camera 4:
+  Position (m):        [4.361, -2.450, 2.440]
+  Rotation vector (rad): [0.036, -2.069, -0.193]
+  XYZ Euler (deg):       [-165.5, -60.7, -173.5]
+
+Camera 5:
+  Position (m):        [-3.010, -4.180, 0.500]
+  Rotation vector (rad): [-1.258, 0.695, -0.093]
+  XYZ Euler (deg):       [-80.9, 31.9, 20.9]
+
+Camera 6:
+  Position (m):        [2.500, 2.018, 2.000]
+  Rotation vector (rad): [1.922, -0.439, -0.302]
+  XYZ Euler (deg):       [114.5, -24.0, 10.2]
+
+Camera 7:
+  Position (m):        [-4.300, -0.842, 2.134]
+  Rotation vector (rad): [0.191, 1.980, -0.443]
+  XYZ Euler (deg):       [134.4, 56.9, -143.3]
+
+Camera 8:
+  Position (m):        [-4.447, 1.600, 2.618]
+  Rotation vector (rad): [0.094, 2.101, 0.222]
+  XYZ Euler (deg):       [-166.5, 59.0, 177.5]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 126
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  0 (0.0%)
+Points with 2+ cameras: 126 (100.0%)
+Average coverage: 4.54 cameras per point
+Max coverage: 6 | Min: 3 | Median: 5.00

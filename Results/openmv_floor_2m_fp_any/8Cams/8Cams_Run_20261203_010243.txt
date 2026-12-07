@@ -1,0 +1,68 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 03-Dec-2026 01:02:27
+Number of Cameras: 8
+Best Cost (Cost Function 2): 71.862327
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 4.36 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: true
+Population Size: 480
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 126
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [3.223, -4.200, 0.500]
+  Rotation vector (rad): [-1.255, -0.678, 0.200]
+  XYZ Euler (deg):       [-79.7, -34.9, -15.5]
+
+Camera 2:
+  Position (m):        [-3.155, 4.200, 0.678]
+  Rotation vector (rad): [1.347, 0.611, 0.205]
+  XYZ Euler (deg):       [83.6, 31.5, -13.9]
+
+Camera 3:
+  Position (m):        [-3.700, -3.920, 0.500]
+  Rotation vector (rad): [-0.652, 1.104, 0.131]
+  XYZ Euler (deg):       [-62.5, 51.8, 41.6]
+
+Camera 4:
+  Position (m):        [2.235, 4.200, 0.500]
+  Rotation vector (rad): [1.335, -0.348, 0.029]
+  XYZ Euler (deg):       [78.7, -13.4, 13.0]
+
+Camera 5:
+  Position (m):        [3.700, 3.526, 1.815]
+  Rotation vector (rad): [1.368, -1.100, -0.486]
+  XYZ Euler (deg):       [106.8, -56.6, 34.0]
+
+Camera 6:
+  Position (m):        [-1.437, -4.200, 2.000]
+  Rotation vector (rad): [-1.903, 0.122, -0.094]
+  XYZ Euler (deg):       [-109.3, 7.2, 2.2]
+
+Camera 7:
+  Position (m):        [-3.700, 0.843, 2.000]
+  Rotation vector (rad): [-0.440, 1.922, 0.245]
+  XYZ Euler (deg):       [-136.0, 57.8, 129.0]
+
+Camera 8:
+  Position (m):        [3.700, -0.914, 0.500]
+  Rotation vector (rad): [0.236, -1.276, 0.351]
+  XYZ Euler (deg):       [52.7, -62.8, 57.1]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 126
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  1 (0.8%)
+Points with 2+ cameras: 125 (99.2%)
+Average coverage: 4.87 cameras per point
+Max coverage: 7 | Min: 1 | Median: 5.00

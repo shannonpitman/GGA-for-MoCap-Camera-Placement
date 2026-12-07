@@ -1,0 +1,68 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 04-Dec-2026 19:28:57
+Number of Cameras: 8
+Best Cost (Cost Function 1): 0.002494
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 7.52 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: true
+Population Size: 480
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 210
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [-3.955, -3.000, 1.440]
+  Rotation vector (rad): [-0.373, 1.427, 0.120]
+  XYZ Euler (deg):       [-73.3, 70.3, 63.9]
+
+Camera 2:
+  Position (m):        [2.860, 4.200, 1.566]
+  Rotation vector (rad): [1.492, -0.432, -0.411]
+  XYZ Euler (deg):       [87.9, -31.0, 0.2]
+
+Camera 3:
+  Position (m):        [0.622, -3.778, 1.120]
+  Rotation vector (rad): [-1.375, -0.007, 0.091]
+  XYZ Euler (deg):       [-78.7, -3.4, 3.5]
+
+Camera 4:
+  Position (m):        [4.344, 2.450, 2.885]
+  Rotation vector (rad): [-0.000, -1.695, 0.035]
+  XYZ Euler (deg):       [169.6, -82.8, 170.8]
+
+Camera 5:
+  Position (m):        [3.574, -3.021, 1.352]
+  Rotation vector (rad): [-0.287, -1.353, -0.209]
+  XYZ Euler (deg):       [-59.6, -68.1, -56.6]
+
+Camera 6:
+  Position (m):        [-1.252, 4.054, 2.635]
+  Rotation vector (rad): [1.686, 0.229, 0.160]
+  XYZ Euler (deg):       [97.6, 13.8, -3.4]
+
+Camera 7:
+  Position (m):        [-3.003, -4.110, 2.750]
+  Rotation vector (rad): [-1.631, 0.416, -0.488]
+  XYZ Euler (deg):       [-96.1, 32.6, -0.9]
+
+Camera 8:
+  Position (m):        [-3.729, 3.000, 2.750]
+  Rotation vector (rad): [0.222, 1.733, -0.334]
+  XYZ Euler (deg):       [115.6, 67.7, -119.7]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 210
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  0 (0.0%)
+Points with 2+ cameras: 210 (100.0%)
+Average coverage: 4.21 cameras per point
+Max coverage: 7 | Min: 2 | Median: 4.00

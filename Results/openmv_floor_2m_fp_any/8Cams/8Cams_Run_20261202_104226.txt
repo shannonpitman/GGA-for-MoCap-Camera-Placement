@@ -1,0 +1,68 @@
+Genetic Algorithm Camera Placement Results
+==========================================
+
+Timestamp: 02-Dec-2026 10:42:30
+Number of Cameras: 8
+Best Cost (Cost Function 1): 0.002114
+Cost Function Weights: 0.50 Resolution Uncertainty and 0.50 Dynamic Occlusion
+Computation Time: 5.99 min
+Mutation Rate: 0.30
+Tournament Size: 3
+Warm Starting Used: false
+Population Size: 480
+Number of Generations: 150
+Target Type: UAV (Full Volume)
+Grid Mode: Uniform Grid
+Number of Target Points: 126
+
+Camera Configurations:
+---------------------
+
+Camera 1:
+  Position (m):        [-2.511, -3.790, 0.868]
+  Rotation vector (rad): [-1.451, 0.518, -0.191]
+  XYZ Euler (deg):       [-87.9, 26.5, 11.8]
+
+Camera 2:
+  Position (m):        [2.512, 3.741, 0.833]
+  Rotation vector (rad): [1.371, -0.653, 0.019]
+  XYZ Euler (deg):       [86.7, -24.7, 24.8]
+
+Camera 3:
+  Position (m):        [3.392, 0.482, 0.500]
+  Rotation vector (rad): [-0.668, -1.193, 0.052]
+  XYZ Euler (deg):       [-65.9, -60.3, -37.8]
+
+Camera 4:
+  Position (m):        [3.565, -1.695, 1.835]
+  Rotation vector (rad): [0.331, -1.819, -0.312]
+  XYZ Euler (deg):       [-171.0, -74.5, 166.2]
+
+Camera 5:
+  Position (m):        [-3.505, -2.258, 0.500]
+  Rotation vector (rad): [-0.029, 1.363, -0.098]
+  XYZ Euler (deg):       [9.9, 77.9, -14.6]
+
+Camera 6:
+  Position (m):        [-3.598, 2.308, 0.500]
+  Rotation vector (rad): [0.067, 1.353, 0.059]
+  XYZ Euler (deg):       [3.8, 77.6, 1.0]
+
+Camera 7:
+  Position (m):        [1.365, -4.149, 2.000]
+  Rotation vector (rad): [-1.909, -0.199, 0.231]
+  XYZ Euler (deg):       [-110.3, -14.8, -1.5]
+
+Camera 8:
+  Position (m):        [-1.786, 3.364, 2.000]
+  Rotation vector (rad): [1.926, 0.255, 0.248]
+  XYZ Euler (deg):       [111.9, 17.0, -3.6]
+
+Camera Coverage Statistics:
+---------------------------
+Total target points: 126
+Points with 0 cameras: 0 (0.0%)
+Points with 1 camera:  0 (0.0%)
+Points with 2+ cameras: 126 (100.0%)
+Average coverage: 4.26 cameras per point
+Max coverage: 6 | Min: 2 | Median: 4.00
