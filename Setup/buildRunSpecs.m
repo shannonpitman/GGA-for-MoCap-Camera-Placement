@@ -48,6 +48,9 @@ function [specs, problem, params] = buildRunSpecs(cfg, numCams, costFunctionType
     specs.TargetType = targetType;
     specs.TargetMode = gridMode;
     specs.Target     = generateTargetSpace(volume, gridMode, targetSpacing);
+    if isfield(cfg, 'ExtraPoints') && ~isempty(cfg.ExtraPoints)
+        specs.Target = appendTargetPoints(specs.Target, cfg.ExtraPoints);   % _traj presets
+    end
     specs.NumPoints  = size(specs.Target, 1);
     specs.spacing    = spacing;
     if targetType == 2

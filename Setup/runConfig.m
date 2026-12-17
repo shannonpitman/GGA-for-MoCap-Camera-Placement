@@ -64,6 +64,17 @@ function cfg = runConfig(preset, varargin)
         preset = 'optitrack_lab';
     end
 
+    % <preset>_traj or <preset>_traj_<name>: the same set-up, with likely flight
+    % points from Setup/flight_cloud.mat or Setup/flight_cloud_<name>.mat
+    % appended to the grid (see appendTargetPoints), 6 cameras by default.
+    tok = regexp(preset, '^(.+?)_traj(_\w+)?$', 'tokens', 'once');
+    if ~isempty(tok)
+        cfg = runConfig(tok{1}, 'CameraRange', 6, varargin{:});
+        cfg.Preset = preset;
+        cfg.ExtraPoints = ['flight_cloud' tok{2} '.mat'];
+        return
+    end
+
     %% Defaults shared by every preset
     cfg.Preset = preset;
 
@@ -84,6 +95,8 @@ function cfg = runConfig(preset, varargin)
     cfg.ZSpacing      = [];                  % UAV grid z spacing [m]; [] = x-y spacing
     cfg.UGV_MaxHeight = 0.5;                 % UGV slab height [m]
     cfg.UGV_ZSpacing  = 0.25;                % UGV slab z spacing [m]
+
+    cfg.ExtraPoints   = '';                  % set by the _traj presets only
 
     % Camera search box [x y z rx ry rz]: position [m] and rotation vector
     % (exponential map, |r| <= pi, see genesToRotm). Positions are further
