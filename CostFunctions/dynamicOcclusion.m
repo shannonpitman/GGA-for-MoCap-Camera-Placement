@@ -23,21 +23,33 @@ function [occlusionError, occlusionAngles] = dynamicOcclusion(specs, cameras, Ca
     [visMask, viewUnit] = projectVisibilityOcclusion(cameras, TargetSpace, ...
         CamCenters, resolution, maxCameraRange, maxCameraRangeWide, focalWide);
 
+    % Coverage-only points (runConfig GridCoverageOnly, _cloud presets): 0 once two
+    % cameras see the point, else the usual 360 / 720; the mean is over the others.
+    covOnly = coverageOnlyMask(specs, numPoints);
+
     % Process each target point
     parfor p = 1:numPoints
         visRow  = visMask(p, :);
-        viewMat = reshape(viewUnit(p, :, :), numCams, 3).';   % 3 x numCams
+        if covOnly(p) && nnz(visRow) >= 2
+            occlusionAngles(p) = 0;
+        else
+            viewMat = reshape(viewUnit(p, :, :), numCams, 3).';   % 3 x numCams
 
-        % Find which cameras can see this point (from precomputed data)
-        [visibleCams, camViewVectors] = findVisibleCameras(TargetSpace(p, :), cameras, ...
-            CamCenters, numCams, resolution, maxCameraRange, maxCameraRangeWide, focalWide, ...
-            visRow, viewMat);
+            % Find which cameras can see this point (from precomputed data)
+            [visibleCams, camViewVectors] = findVisibleCameras(TargetSpace(p, :), cameras, ...
+                CamCenters, numCams, resolution, maxCameraRange, maxCameraRangeWide, focalWide, ...
+                visRow, viewMat);
 
-        % Calculate occlusion angle for this point
-        occlusionAngles(p) = calculatePointOcclusion(visibleCams, camViewVectors, minTriangAngle, maxTriangAngle);
+            % Calculate occlusion angle for this point
+            occlusionAngles(p) = calculatePointOcclusion(visibleCams, camViewVectors, minTriangAngle, maxTriangAngle);
+        end
     end
-    
-    occlusionError = mean(occlusionAngles); %scale to be a point score out of 100
+
+    if any(covOnly)
+        occlusionError = sum(occlusionAngles) / nnz(~covOnly);
+    else
+        occlusionError = mean(occlusionAngles); %scale to be a point score out of 100
+    end
 end
 
 

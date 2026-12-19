@@ -1,8 +1,17 @@
-function uncertainty = computePointUncertainty(point, cameras, cameraCentres, numCams, adjacentSurfaces, du,dv, penaltyUncertainty, w2, Resolution, uRow, vRow, visRow)
+function uncertainty = computePointUncertainty(point, cameras, cameraCentres, numCams, adjacentSurfaces, du,dv, penaltyUncertainty, w2, Resolution, uRow, vRow, visRow, angGain, angNorm, nrm)
 %   Optional trailing args uRow, vRow, visRow (each 1 x numCams) let a
 %   caller supply the projection of THIS point precomputed in bulk by
 %   projectAllPoints. When omitted the point is projected per-camera here,
 %   so existing callers (e.g. plotCostField_GAvsOptiTrack) are unaffected.
+%   Optional angGain, angNorm (default 0, 1: the original cost) scale each
+%   camera's quantisation footprint by (1 + angGain*(1 - cos theta))/angNorm,
+%   theta between the vertical and the line from the point to that camera
+%   (runConfig ViewAngleGain / ViewAngleNorm). Optional nrm (3 x 1, default
+%   [0;0;1], a level drone) replaces the vertical, for analyses that know the
+%   drone's attitude; the GA itself always assumes level.
+    if nargin < 14 || isempty(angGain), angGain = 0; end
+    if nargin < 15 || isempty(angNorm), angNorm = 1; end
+    if nargin < 16 || isempty(nrm), nrm = [0;0;1]; end
     planes = cell(1, numCams);
 
     if nargin < 13 || isempty(visRow)
@@ -26,7 +35,12 @@ function uncertainty = computePointUncertainty(point, cameras, cameraCentres, nu
     visibleIdx = find(visIdx);
     for k = 1:numel(visibleIdx)
         i = visibleIdx(k);
-        worldPoints = quantToWorld(cameras{i}, uAll(i), vAll(i), du, dv, cameraCentres(:,i));
+        s = 1;
+        if angGain ~= 0 || angNorm ~= 1
+            w = cameraCentres(:,i) - point(:);
+            s = (1 + angGain*(1 - dot(nrm(:), w)/norm(w))) / angNorm;
+        end
+        worldPoints = quantToWorld(cameras{i}, uAll(i), vAll(i), s*du, s*dv, cameraCentres(:,i));
         planes{i} = buildPyramidSurf(cameraCentres(:,i), worldPoints, adjacentSurfaces);
     end
 

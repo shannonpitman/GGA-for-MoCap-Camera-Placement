@@ -64,6 +64,27 @@ function cfg = runConfig(preset, varargin)
         preset = 'optitrack_lab';
     end
 
+    % Cost-variant suffixes (2026-12-19), checked before _traj so that
+    % '<preset>_traj_cloud' is _traj plus the variant, not a cloud file named
+    % 'cloud'. Each variant is a new preset name, so it gets its own results
+    % folder, seed archive and CF3 normalisation table (normTableFile): build the
+    % table from its own CF1/CF2 runs (runFullRerun) before trusting CF3.
+    %   <preset>_ang    viewing-angle pixel noise in the resolution term
+    %                   (ViewAngleGain, ViewAngleNorm below)
+    %   <preset>_cloud  grid points count only for coverage; resolution and
+    %                   occlusion are scored on the flight points (GridCoverageOnly
+    %                   below; needs a _traj preset)
+    tok = regexp(preset, '^(.+)_(ang|cloud)$', 'tokens', 'once');
+    if ~isempty(tok)
+        switch tok{2}
+            case 'ang',   extra = {'ViewAngleGain', 3, 'ViewAngleNorm', 4};
+            case 'cloud', extra = {'GridCoverageOnly', true};
+        end
+        cfg = runConfig(tok{1}, extra{:}, varargin{:});
+        cfg.Preset = preset;
+        return
+    end
+
     % <preset>_traj or <preset>_traj_<name>: the same set-up, with likely flight
     % points from Setup/flight_cloud.mat or Setup/flight_cloud_<name>.mat
     % appended to the grid (see appendTargetPoints), 6 cameras by default.
@@ -97,6 +118,32 @@ function cfg = runConfig(preset, varargin)
     cfg.UGV_ZSpacing  = 0.25;                % UGV slab z spacing [m]
 
     cfg.ExtraPoints   = '';                  % set by the _traj presets only
+
+    % Viewing-angle pixel noise in the resolution term (set by the _ang presets).
+    % Each camera's quantisation footprint (du, dv) is scaled by
+    %   (1 + ViewAngleGain*(1 - cos theta)) / ViewAngleNorm,
+    % theta the angle between the vertical (the normal of a level drone, which
+    % the LEDs face) and the line from the point to the camera: 0 = camera
+    % straight above, 90 = level, > 90 = below. The law and gain 3 are the
+    % tracker's on the hardware (Motion-Capture core/livePrm.m angleGain,
+    % fitted against OptiTrack, 13 Dec 2026: 1.4 / 2.7 / 4.2 px at 45 / 60-75 /
+    % 105-120 deg). The _ang presets set ViewAngleNorm = 1 + ViewAngleGain, so a
+    % level view (theta = 90) keeps today's footprint, a view from above a
+    % smaller one, from below a larger one. Gain 0 and norm 1 (the defaults)
+    % leave the cost exactly as before. Checked on the rendered rigs on
+    % 2026-12-19 (Motion-Capture .../exploratory_test8/angCheck9.m): it did not
+    % make the cost rank them as the renders did, so no _ang run was made.
+    cfg.ViewAngleGain = 0;
+    cfg.ViewAngleNorm = 1;
+
+    % Grid points for coverage only (set by the _cloud presets; needs flight
+    % points, i.e. a _traj preset). Each grid point adds to the resolution and
+    % occlusion costs only the penalty it gets now when fewer than two cameras
+    % see it (1.5 / 0.75 m, 720 / 360 deg), and nothing once two do; the two
+    % terms are scored on the flight points and divided by their number. The
+    % whole volume must still be covered, but how well the drone is tracked is
+    % judged where it flies (2026-12-19). See coverageOnlyMask.
+    cfg.GridCoverageOnly = false;
 
     % Camera search box [x y z rx ry rz]: position [m] and rotation vector
     % (exponential map, |r| <= pi, see genesToRotm). Positions are further

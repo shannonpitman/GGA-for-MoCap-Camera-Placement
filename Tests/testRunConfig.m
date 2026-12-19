@@ -14,6 +14,11 @@ function testLabPresetMatchesLegacySpecs(tc)
         for gm = 1:2
             [specs, problem, params] = buildRunSpecs(cfg, 7, 3, tt, gm, 1.0, 'UseNormTable', false);
             legacy = legacySpecs(7, tt, gm, 1.0);
+            % The view-angle option (the _ang presets) adds two fields that
+            % must be neutral (gain 0, norm 1) everywhere else.
+            pc = specs.PreComputed;
+            verifyEqual(tc, [pc.viewAngleGain, pc.viewAngleNorm], [0 1], sprintf('TT%d GM%d view angle off', tt, gm));
+            specs.PreComputed = rmfield(pc, {'viewAngleGain', 'viewAngleNorm'});
             for f = {'Target', 'SectionCentres', 'PreComputed', 'Resolution', 'PixelSize', ...
                      'Focal', 'FocalWide', 'Range', 'RangeWide', 'PrincipalPoint', ...
                      'WeightUncertainty', 'WeightOcclusion', 'NumPoints'}

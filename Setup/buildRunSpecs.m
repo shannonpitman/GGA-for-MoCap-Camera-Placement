@@ -48,10 +48,22 @@ function [specs, problem, params] = buildRunSpecs(cfg, numCams, costFunctionType
     specs.TargetType = targetType;
     specs.TargetMode = gridMode;
     specs.Target     = generateTargetSpace(volume, gridMode, targetSpacing);
+    nGrid = size(specs.Target, 1);
     if isfield(cfg, 'ExtraPoints') && ~isempty(cfg.ExtraPoints)
         specs.Target = appendTargetPoints(specs.Target, cfg.ExtraPoints);   % _traj presets
     end
     specs.NumPoints  = size(specs.Target, 1);
+    specs.NumGridPoints = nGrid;                 % the rest were appended (_traj)
+    % Grid points that count only for coverage (runConfig GridCoverageOnly, the
+    % _cloud presets; see coverageOnlyMask)
+    specs.CoverageOnly = false(specs.NumPoints, 1);
+    if isfield(cfg, 'GridCoverageOnly') && cfg.GridCoverageOnly
+        if specs.NumPoints == nGrid
+            error('buildRunSpecs:NoScoredPoints', ...
+                'GridCoverageOnly needs flight points (a _traj preset): with the grid alone nothing is scored.');
+        end
+        specs.CoverageOnly(1:nGrid) = true;
+    end
     specs.spacing    = spacing;
     if targetType == 2
         specs.spacingZ = zSpacing;
@@ -65,6 +77,10 @@ function [specs, problem, params] = buildRunSpecs(cfg, numCams, costFunctionType
     if isfield(cfg.Mount, 'MinElevation'), specs.MinElevation = cfg.Mount.MinElevation; end
     specs.UseNormTable = p.Results.UseNormTable;
     specs = setupCostParams(specs);
+    % viewing-angle pixel noise in the resolution term (runConfig, _ang presets)
+    specs.PreComputed.viewAngleGain = 0;  specs.PreComputed.viewAngleNorm = 1;
+    if isfield(cfg, 'ViewAngleGain'), specs.PreComputed.viewAngleGain = cfg.ViewAngleGain; end
+    if isfield(cfg, 'ViewAngleNorm'), specs.PreComputed.viewAngleNorm = cfg.ViewAngleNorm; end
 
     %% Problem and GA parameters
     problem = setupProblem(numCams, costFunctionType, cfg.CamUpperBounds, cfg.CamLowerBounds);
